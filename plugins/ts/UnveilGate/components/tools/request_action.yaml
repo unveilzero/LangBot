@@ -1,0 +1,32 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: request_action
+  label:
+    en_US: Request an action
+    zh_Hans: 请求操作
+  description:
+    en_US: Ask a person to approve one tool call. Nothing runs yet.
+    zh_Hans: 请求人工批准一次工具调用。此时不会执行任何操作。
+spec:
+  parameters:
+    type: object
+    properties:
+      tool_name:
+        type: string
+        description: The exact name of the tool you want to run.
+      tool_parameters:
+        type: object
+        description: The parameters for that tool, exactly as they must be sent.
+      reason:
+        type: string
+        description: One or two plain sentences that tell the person why this action is needed.
+    required:
+      - tool_name
+      - tool_parameters
+      - reason
+  llm_prompt: >-
+    Ask a person to approve one tool call before it runs. This does not run the tool. It
+    returns a ticket code. Tell the user the code and that an admin must send the command
+    "gate approve CODE". After the admin approves, call run_approved_action with the code.
+    You cannot approve a request yourself.

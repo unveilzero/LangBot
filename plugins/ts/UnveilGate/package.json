@@ -1,0 +1,28 @@
+{
+  "name": "unveil-gate",
+  "version": "0.1.0",
+  "private": true,
+  "description": "UnveilGate: a LangBot plugin in TypeScript. An agent asks, a person decides, a guard checks, then the action runs.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/src/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test --test-concurrency=1 \"dist/test/*.test.js\"",
+    "test:unit": "npm run build && node --test dist/test/guard.test.js dist/test/config.test.js dist/test/gate.test.js dist/test/manifest.test.js",
+    "test:e2e": "npm run build && node --test dist/test/runtime.e2e.test.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0",
+    "yaml": "^2.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "typescript": "^5.7.0"
+  }
+}

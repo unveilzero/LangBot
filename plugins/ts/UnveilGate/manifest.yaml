@@ -1,0 +1,71 @@
+apiVersion: v1
+kind: Plugin
+metadata:
+  author: unveil
+  name: UnveilGate
+  repository: https://github.com/unveilzero/LangBot/tree/master/plugins/ts/UnveilGate
+  version: 0.1.0
+  license: Apache-2.0
+  description:
+    en_US: An agent asks before it acts. A person with admin rights approves or denies each
+      request, a guard checks the approved request, and only then the action runs.
+    zh_Hans: 智能体在行动前先提出请求。管理员批准或拒绝每个请求，守卫检查已批准的请求，然后才执行操作。
+  label:
+    en_US: UnveilGate
+    zh_Hans: UnveilGate
+spec:
+  permissions:
+    capabilities:
+      - storage.plugin   # keep the tickets
+      - plugin_tools     # run an approved tool of another plugin
+      - mcp              # run an approved MCP tool
+  config:
+    - name: allowed_tools
+      type: array[string]
+      default: []
+      required: false
+      label:
+        en_US: Tools an agent may request
+        zh_Hans: 智能体可以请求的工具
+      description:
+        en_US: Exact tool names. A tool that is not in this list cannot be requested. The list
+          is empty by default, so no action can be requested until you add a tool.
+        zh_Hans: 精确的工具名称。不在此列表中的工具无法被请求。默认为空，添加工具之前无法请求任何操作。
+    - name: blocked_patterns
+      type: array[string]
+      default: []
+      required: false
+      label:
+        en_US: Guard patterns
+        zh_Hans: 守卫规则
+      description:
+        en_US: Regular expressions, not case sensitive. The guard stops an approved request
+          when the tool name or a parameter matches one of them.
+        zh_Hans: 正则表达式，不区分大小写。当工具名称或参数匹配其中之一时，守卫会阻止已批准的请求。
+    - name: ticket_ttl_minutes
+      type: integer
+      default: 15
+      required: false
+      label:
+        en_US: Request lifetime (minutes)
+        zh_Hans: 请求有效期（分钟）
+      description:
+        en_US: A request that is not approved and run inside this time expires.
+        zh_Hans: 在此时间内未被批准并执行的请求将过期。
+    - name: max_pending_per_session
+      type: integer
+      default: 5
+      required: false
+      label:
+        en_US: Open requests per chat
+        zh_Hans: 每个会话的未决请求数
+      description:
+        en_US: The largest number of requests that can wait for a decision in one chat.
+        zh_Hans: 一个会话中可同时等待决定的最大请求数。
+  components:
+    Tool:
+      fromDirs:
+        - path: components/tools/
+    Command:
+      fromDirs:
+        - path: components/commands/

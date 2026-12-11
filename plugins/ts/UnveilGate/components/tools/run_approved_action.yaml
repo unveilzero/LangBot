@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: Tool
+metadata:
+  name: run_approved_action
+  label:
+    en_US: Run an approved action
+    zh_Hans: 执行已批准的操作
+  description:
+    en_US: Run the tool call of a ticket that a person approved. Each ticket runs one time.
+    zh_Hans: 执行已获人工批准的工单中的工具调用。每个工单只执行一次。
+spec:
+  parameters:
+    type: object
+    properties:
+      ticket:
+        type: string
+        description: The ticket code that request_action returned.
+    required:
+      - ticket
+  llm_prompt: >-
+    Run the tool call of a ticket after an admin approved it. The tool runs with the
+    parameters that were shown to the admin. A ticket runs one time only. If the status is
+    "pending", wait for the admin. Do not call this again and again.
